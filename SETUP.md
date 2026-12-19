@@ -22,13 +22,13 @@ Leave the content box empty and save. The theme fills in the text and photos by 
 2. Title, for example "Maroon ikat hooded jacket". Add photos and a short description.
 3. Price: 49.95.
 4. Inventory: tick "Track quantity" and set quantity to **1**. This is what makes it show "Sold" after someone buys it.
-5. Tags: add `Size 2-4` or `Size 4-6`. This shows the size on the card, adds the size filter, and shows the size guide.
+5. Sizes: under Variants, add an option called **Size** with the sizes you have (0-2, 2-4, 4-6, 6-8). Give each size its own quantity. This shows the sizes on the card, adds the size filter on the Kids jackets page, and shows the size guide.
 6. Collections: Kids jackets.
 7. Save. It appears on the site straight away.
 
-Tip: once one jacket is set up, open it and choose Duplicate, then just change the photos, title and size tag.
+Tip: once one jacket is set up, open it and choose Duplicate, then just change the photos, title and sizes.
 
-Sarongs work the same way: price 109.00, quantity 1, collection Sarongs, no size tag. Set the Product type to `Sarong` so the product page shows the 2.4 m × 1.2 m size note.
+Sarongs work the same way: price 109.00, quantity 1, collection Sarongs, no Size option. Set the Product type to `Sarong` so the product page shows the 2.4 m × 1.2 m size note.
 
 ## 5. Connect sadewoven.com
 Settings → Domains → Connect existing domain, and follow the steps. Shopify hosts the site, so no separate hosting is needed.
