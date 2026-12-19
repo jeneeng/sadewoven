@@ -24,7 +24,7 @@ p{margin:0}
 .wrap--narrow{max-width:44rem}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem 1rem;z-index:20}
-.eyebrow,.nav a,.btn,.card__meta,.badge,.filters a,.cart-link,.announce,.wordmark__sub,.site-footer h2,th{font-family:var(--label);text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:400}
+.eyebrow,.nav a,.btn,.card__meta,.badge,.filters a,.filters button,.cart-link,.announce,.wordmark__sub,.site-footer h2,th{font-family:var(--label);text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:400}
 .eyebrow{color:var(--ink-soft)}
 .stack{display:flex;flex-direction:column;gap:1rem}
 .stack--lg{gap:1.75rem}
@@ -81,8 +81,10 @@ p{margin:0}
 .card__meta{display:flex;justify-content:space-between;gap:1rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .empty{border:1px dashed var(--line);padding:2.5rem 1.5rem;text-align:center;color:var(--ink-soft)}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--gap)}
-.filters a{border:1px solid var(--line);padding:.5rem 1rem;text-decoration:none}
-.filters a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filters a,.filters button{border:1px solid var(--line);padding:.5rem 1rem;text-decoration:none;background:transparent;color:var(--ink);cursor:pointer;border-radius:0}
+.filters button:hover{border-color:var(--ink)}
+.filters a[aria-current],.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filter-count{color:var(--ink-soft);font-size:.88rem;margin:-.5rem 0 var(--gap)}
 .pagination{display:flex;justify-content:center;gap:1rem;margin-top:var(--gap)}
 
 /* values row */
@@ -193,7 +195,7 @@ td:not(:first-child),th:not(:first-child){text-align:right;padding-right:0;white
 </div></section>
 <section class="band"><div class="wrap"><div class="split">
   <div class="stack stack--lg"><svg class="motif" viewBox="-190 -190 380 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="10"><path d="M0-179 50-121 0-63-50-121Z"/><path d="M0 63 50 121 0 179-50 121Z"/><path d="M-121-58-71 0-121 58-171 0Z"/><path d="M121-58 171 0 121 58 71 0Z"/><path d="M-85-85 85 85M85-85-85 85" stroke-width="13"/></g></svg><blockquote>A little piece of Lombok, with a bigger purpose.</blockquote>
-  <p>The village of Sade recently suffered a devastating fire. A percentage of every sale goes back to the village to support its recovery and rebuilding.</p>
+  <p>The people of Sade village are at the heart of Sade Woven. After a devastating fire, families are facing the difficult task of rebuilding their homes and livelihoods. We want to stand alongside the community as they rebuild, which is why we’re committed to giving 5% of our profits back to the people of Sade village. It’s our way of caring for the community whose weaving traditions mean so much to us.</p>
   <div><a class="btn btn--ghost" href="#story">Read our story</a></div></div>
   <figure><img src="sade-village.jpg" width="650" height="433" loading="lazy" alt="Aerial view of the village of Sade after the fire, with burnt-out homes and villagers among the ruins"><figcaption class="note">The village of Sade after the fire.</figcaption></figure>
 </div></div><div class="fringe"></div></section>
@@ -204,8 +206,11 @@ td:not(:first-child),th:not(:first-child){text-align:right;padding-right:0;white
 <div data-view="jackets" hidden><section class="wrap section">
   <header class="page-head stack"><p class="eyebrow">Handwoven in Lombok · One of a kind</p><h1>Kids jackets</h1>
   <p class="lede">Unisex hooded jackets in sizes 0–2, 2–4, 4–6 and 6–8. Each colour and pattern exists once.</p></header>
-  <nav class="filters" aria-label="Filter"><a href="#jackets" aria-current="true">All</a><a href="#jackets">0–2</a><a href="#jackets">2–4</a><a href="#jackets">4–6</a><a href="#jackets">6–8</a></nav>
-  <div class="grid"><a class="card" href="#piece"><div class="card__media"><img src="sade-jacket-maroon.jpg" alt="Maroon hooded ikat jacket with fringe hem" loading="lazy"></div><h3 class="card__title">Maroon ikat hooded jacket</h3><p class="card__meta"><span>Size 2–4</span><span>$49.95</span></p></a><a class="card" href="#piece"><div class="card__media"><img src="sade-jacket-cream.jpg" alt="Cream hooded ikat jacket with indigo and saffron stripes" loading="lazy"></div><h3 class="card__title">Indigo and saffron hooded jacket</h3><p class="card__meta"><span>Size 4–6</span><span>$49.95</span></p></a><a class="card card--sold" href="#piece"><div class="card__media"><img src="sade-jacket-cream.jpg" alt="Cream hooded ikat jacket, sold" loading="lazy"><span class="badge">Sold</span></div><h3 class="card__title">Sea stripe hooded jacket</h3><p class="card__meta"><span>Size 2–4</span><span>$49.95</span></p></a></div></section></div>
+  <div class="filters" role="group" aria-label="Filter by size"><button type="button" data-size="all" aria-pressed="true">All</button><button type="button" data-size="0-2" aria-pressed="false">Size 0–2</button><button type="button" data-size="2-4" aria-pressed="false">Size 2–4</button><button type="button" data-size="4-6" aria-pressed="false">Size 4–6</button><button type="button" data-size="6-8" aria-pressed="false">Size 6–8</button></div>
+  <p class="filter-count" id="jacket-count" aria-live="polite"></p>
+  <!-- To add a jacket: copy a card below and set data-size to 0-2, 2-4, 4-6 or 6-8. -->
+  <div class="grid" id="jacket-grid"><a class="card" data-size="2-4" href="#piece"><div class="card__media"><img src="sade-jacket-maroon.jpg" alt="Maroon hooded ikat jacket with fringe hem" loading="lazy"></div><h3 class="card__title">Maroon ikat hooded jacket</h3><p class="card__meta"><span>Size 2–4</span><span>$49.95</span></p></a><a class="card" data-size="4-6" href="#piece"><div class="card__media"><img src="sade-jacket-cream.jpg" alt="Cream hooded ikat jacket with indigo and saffron stripes" loading="lazy"></div><h3 class="card__title">Indigo and saffron hooded jacket</h3><p class="card__meta"><span>Size 4–6</span><span>$49.95</span></p></a><a class="card card--sold" data-size="2-4" href="#piece"><div class="card__media"><img src="sade-jacket-cream.jpg" alt="Cream hooded ikat jacket, sold" loading="lazy"><span class="badge">Sold</span></div><h3 class="card__title">Sea stripe hooded jacket</h3><p class="card__meta"><span>Size 2–4</span><span>$49.95</span></p></a></div>
+  <p class="empty" id="jacket-empty" hidden>No jackets in this size right now. Message us on Instagram or WhatsApp and we'll let you know when the next one is woven.</p></section></div>
 
 <div data-view="sarongs" hidden><section class="wrap section">
   <header class="page-head stack"><p class="eyebrow">Handwoven in Lombok · One of a kind</p><h1>Sarongs</h1>
@@ -252,10 +257,10 @@ td:not(:first-child),th:not(:first-child){text-align:right;padding-right:0;white
 <section class="wrap section"><div class="split">
   <div><img src="sade-fabric.jpg" width="1200" height="1600" alt="Folded Lombok ikat cloth in pink and maroon with a Sade woven label"></div>
   <div class="stack stack--lg"><p class="eyebrow">Our story</p><h1>A little piece of Lombok, with a bigger purpose.</h1>
-  <div class="rte"><p>Sade Woven was born from a love of Indonesian craftsmanship and a desire to help preserve the traditional weaving culture of Lombok.</p><p>Our connection to the village of Sade inspired us to create something meaningful: beautiful pieces that celebrate the skills, heritage and people behind the fabric.</p></div></div>
+  <div class="rte"><p>Sade Woven was born from a love of Indonesian craftsmanship and a desire to help preserve the traditional weaving culture of Lombok.</p><p>Our connection to the village of Sade inspired us to create something meaningful: beautiful pieces that celebrate the skills, heritage and people behind the fabric.</p><p>Behind Sade Woven are people, not just products. We work with a small group of weavers from Sade village who are recovering after the fire. As they rebuild, we want to share their work with care, keeping the people behind each piece at the heart of everything we do.</p><p>Our pieces are available in small quantities. We hope you’ll find something to treasure, a little piece of Lombok that brings you closer to the hands that made it.</p><p>Thank you for being part of our story. It means so much to have you here.</p><p>With love,<br>Sade Woven</p></div></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="split">
-  <div class="stack stack--lg"><svg class="motif" viewBox="-190 -190 380 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="10"><path d="M0-179 50-121 0-63-50-121Z"/><path d="M0 63 50 121 0 179-50 121Z"/><path d="M-121-58-71 0-121 58-171 0Z"/><path d="M121-58 171 0 121 58 71 0Z"/><path d="M-85-85 85 85M85-85-85 85" stroke-width="13"/></g></svg><blockquote>A percentage of every sale goes back to the village of Sade.</blockquote><div class="rte"><p>Recently, the village suffered a devastating fire, leaving families facing the enormous task of rebuilding their homes and livelihoods from scratch.</p><p>When you buy a Sade Woven piece, you are not just buying something special for your child. You are also helping support the community and the traditions behind it.</p></div></div>
+  <div class="stack stack--lg"><svg class="motif" viewBox="-190 -190 380 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="10"><path d="M0-179 50-121 0-63-50-121Z"/><path d="M0 63 50 121 0 179-50 121Z"/><path d="M-121-58-71 0-121 58-171 0Z"/><path d="M121-58 171 0 121 58 71 0Z"/><path d="M-85-85 85 85M85-85-85 85" stroke-width="13"/></g></svg><blockquote>Giving back to the heart of Sade Woven</blockquote><div class="rte"><p>The people of Sade village are at the heart of Sade Woven. After a devastating fire, families are facing the difficult task of rebuilding their homes and livelihoods.</p><p>We want to stand alongside the community as they rebuild, which is why we’re committed to giving 5% of our profits back to the people of Sade village. It’s our way of caring for the community whose weaving traditions mean so much to us.</p></div></div>
   <figure><img src="sade-village.jpg" width="650" height="433" loading="lazy" alt="Aerial view of the village of Sade after the fire, with burnt-out homes and villagers among the ruins"><figcaption class="note">The village of Sade after the fire.</figcaption></figure>
 </div></div><div class="fringe"></div></section>
 <section class="wrap section"><div class="split">
@@ -314,7 +319,18 @@ td:not(:first-child),th:not(:first-child){text-align:right;padding-right:0;white
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',show);show();
+  var chips=document.querySelectorAll('.filters [data-size]'),cards=document.querySelectorAll('#jacket-grid .card'),count=document.getElementById('jacket-count'),empty=document.getElementById('jacket-empty');
+  function filter(size){
+    var shown=0;
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.size===size?'true':'false');});
+    cards.forEach(function(card){var ok=size==='all'||card.dataset.size===size;card.hidden=!ok;if(ok)shown++;});
+    empty.hidden=shown>0;
+    count.textContent=shown+(shown===1?' jacket':' jackets')+(size==='all'?'':' in size '+size.replace('-','–'));
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){filter(c.dataset.size);});});
+  filter('all');
   var b=document.getElementById('add-btn');
   b.addEventListener('click',function(){b.textContent='Checkout works once this is on Shopify';});
 })();
 </script>
+
