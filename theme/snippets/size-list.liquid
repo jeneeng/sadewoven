@@ -1,0 +1,27 @@
+{%- comment -%}
+  Outputs the sizes of a product that are still in stock, comma separated, for example "0-2,2-4".
+  Sizes come from a product option whose name contains "size" (such as Size: 0-2, 2-4, 4-6, 6-8).
+  A leading "Size " in a value is ignored, so "Size 2-4" and "2-4" count as the same size.
+  Pass include_sold: true to list every size, including sold-out ones.
+  Use with capture: {% capture sizes %}{% render 'size-list', product: product %}{% endcapture %}
+{%- endcomment -%}
+{%- liquid
+  assign size_index = -1
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'size'
+      assign size_index = forloop.index0
+    endif
+  endfor
+  assign found = ''
+  if size_index >= 0
+    for variant in product.variants
+      if variant.available or include_sold
+        assign value = variant.options[size_index] | downcase | remove: 'size' | strip
+        assign found = found | append: value | append: ','
+      endif
+    endfor
+  endif
+  assign list = found | split: ',' | uniq | sort
+  echo list | join: ','
+-%}

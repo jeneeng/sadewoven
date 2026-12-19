@@ -1,12 +1,26 @@
+{%- capture sizes -%}{% render 'size-list', product: product %}{%- endcapture -%}
 {%- liquid
   assign v = product.selected_or_first_available_variant
+  assign sizes = sizes | strip
   assign size_label = ''
-  for tag in product.tags
-    assign t = tag | downcase
-    if t contains 'size'
-      assign size_label = tag
+  if sizes != blank
+    assign size_label = 'Sizes ' | append: sizes | replace: ',', ' · ' | replace: '-', '–'
+    unless sizes contains ','
+      assign size_label = 'Size ' | append: sizes | replace: '-', '–'
+    endunless
+  endif
+  assign has_size_option = false
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'size'
+      assign has_size_option = true
     endif
   endfor
+  assign type_name = product.type | downcase
+  assign is_jacket = false
+  if has_size_option or type_name contains 'jacket' or type_name contains 'poncho'
+    assign is_jacket = true
+  endif
 -%}
 <section class="wrap product">
   <div class="product__gallery">
@@ -32,10 +46,10 @@
         <input type="hidden" name="id" value="{{ v.id }}">
       {%- else -%}
         <div class="field">
-          <label class="eyebrow" for="variant-{{ section.id }}">Choose</label>
+          <label class="eyebrow" for="variant-{{ section.id }}">{% if has_size_option %}Size{% else %}Choose{% endif %}</label>
           <select id="variant-{{ section.id }}" name="id">
             {%- for variant in product.variants -%}
-              <option value="{{ variant.id }}"{% if variant == v %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title }}{% unless variant.available %} (sold){% endunless %}</option>
+              <option value="{{ variant.id }}"{% if variant == v %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | remove: 'Size ' | replace: '-', '–' }}{% unless variant.available %} (sold){% endunless %}</option>
             {%- endfor -%}
           </select>
         </div>
@@ -44,7 +58,7 @@
     {%- endform -%}
     {%- if product.description != blank -%}<div class="rte">{{ product.description }}</div>{%- endif -%}
     <div>
-      {%- if size_label != blank -%}
+      {%- if is_jacket -%}
         <details><summary>Size guide</summary><div class="stack">{% render 'size-guide' %}</div></details>
       {%- endif -%}
       {%- assign ptype = product.type | downcase -%}

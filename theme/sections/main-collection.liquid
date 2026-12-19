@@ -1,20 +1,35 @@
-{%- paginate collection.products by 24 -%}
+{%- paginate collection.products by 50 -%}
 <section class="wrap section">
   <header class="page-head stack">
     <p class="eyebrow">Handwoven in Lombok · One of a kind</p>
     <h1>{{ collection.title }}</h1>
     {%- if collection.description != blank -%}<div class="rte lede">{{ collection.description }}</div>{%- endif -%}
   </header>
-  {%- if collection.all_tags.size > 1 -%}
-    <nav class="filters" aria-label="Filter">
-      <a href="{{ collection.url }}"{% if current_tags == blank %} aria-current="true"{% endif %}>All</a>
-      {%- for tag in collection.all_tags -%}
-        <a href="{{ collection.url }}/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="true"{% endif %}>{{ tag }}</a>
+  {%- liquid
+    assign all_sizes = ''
+    for product in collection.products
+      capture product_sizes
+        render 'size-list', product: product, include_sold: true
+      endcapture
+      assign product_sizes = product_sizes | strip
+      if product_sizes != blank
+        assign all_sizes = all_sizes | append: product_sizes | append: ','
+      endif
+    endfor
+    assign size_options = all_sizes | split: ',' | uniq | sort
+  -%}
+  {%- if size_options.size > 0 -%}
+    <div class="filters" role="group" aria-label="Filter by size" data-size-filter>
+      <span class="filters__label">Size</span>
+      <button type="button" aria-pressed="true" data-size="">All</button>
+      {%- for size in size_options -%}
+        <button type="button" aria-pressed="false" data-size="{{ size }}">{{ size | replace: '-', '–' }}</button>
       {%- endfor -%}
-    </nav>
+    </div>
+    <p class="empty" data-size-empty hidden>No pieces in this size right now. New ones are on the loom.</p>
   {%- endif -%}
   {%- if collection.products.size > 0 -%}
-    <div class="grid">
+    <div class="grid" data-size-grid>
       {%- for product in collection.products -%}
         {% render 'product-card', product: product %}
       {%- endfor -%}
@@ -25,6 +40,26 @@
   {%- if paginate.pages > 1 -%}<div class="pagination">{{ paginate | default_pagination }}</div>{%- endif -%}
 </section>
 {%- endpaginate -%}
+<script>
+(function(){
+  var bar=document.querySelector('[data-size-filter]'),grid=document.querySelector('[data-size-grid]');
+  if(!bar||!grid)return;
+  var cards=grid.querySelectorAll('.card'),empty=document.querySelector('[data-size-empty]'),buttons=bar.querySelectorAll('button');
+  function apply(size){
+    var shown=0;
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.size===size?'true':'false');});
+    cards.forEach(function(c){
+      var ok=!size||(','+(c.dataset.sizes||'')+',').indexOf(','+size+',')>-1;
+      c.hidden=!ok; if(ok)shown++;
+    });
+    if(empty)empty.hidden=shown>0;
+    try{var u=new URL(location.href);if(size)u.searchParams.set('size',size);else u.searchParams.delete('size');history.replaceState(null,'',u);}catch(e){}
+  }
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)apply(b.dataset.size);});
+  var start='';try{start=new URL(location.href).searchParams.get('size')||'';}catch(e){}
+  if(start&&bar.querySelector('[data-size="'+start+'"]'))apply(start);
+})();
+</script>
 {% schema %}
 { "name": "Collection", "settings": [] }
 {% endschema %}

@@ -1,13 +1,19 @@
+{%- capture sizes -%}{% render 'size-list', product: product %}{%- endcapture -%}
 {%- liquid
-  assign size_label = ''
-  for tag in product.tags
-    assign t = tag | downcase
-    if t contains 'size'
-      assign size_label = tag
-    endif
-  endfor
+  assign size_list = sizes | strip | split: ','
+  if size_list.size == 1
+    assign size_label = 'Size ' | append: size_list.first
+  elsif size_list.size > 1
+    assign size_label = 'Sizes ' | append: sizes
+    assign size_label = size_label | replace: ',', ' · '
+  elsif product.available
+    assign size_label = 'One of a kind'
+  else
+    assign size_label = 'Sold'
+  endif
+  assign size_label = size_label | replace: '-', '–'
 -%}
-<a class="card{% unless product.available %} card--sold{% endunless %}" href="{{ product.url }}">
+<a class="card{% unless product.available %} card--sold{% endunless %}" href="{{ product.url }}" data-sizes="{{ sizes | strip }}">
   <div class="card__media">
     {%- if product.featured_image -%}
       {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: product.title, widths: '300,500,700,900', sizes: '(min-width: 900px) 25vw, 50vw' }}
@@ -17,5 +23,5 @@
     {%- unless product.available -%}<span class="badge">Sold</span>{%- endunless -%}
   </div>
   <h3 class="card__title">{{ product.title }}</h3>
-  <p class="card__meta"><span>{{ size_label | default: 'One of a kind' }}</span><span>{{ product.price | money }}</span></p>
+  <p class="card__meta"><span>{{ size_label }}</span><span>{{ product.price | money }}</span></p>
 </a>
