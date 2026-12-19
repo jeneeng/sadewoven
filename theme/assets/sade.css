@@ -46,6 +46,22 @@ p{margin:0}
 
 /* hero */
 .hero img{width:100%}
+/* hero carousel: photos cross-fade in one 5:2 frame */
+.carousel{position:relative;overflow:hidden;background:var(--paper)}
+.carousel__track{display:grid;aspect-ratio:5/2}
+.carousel__slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.carousel__slide.is-active{opacity:1;visibility:visible;transition:opacity .8s ease}
+.carousel__slide img,.carousel__slide svg{width:100%;height:100%;object-fit:cover;display:block}
+.carousel__arrow{position:absolute;top:50%;transform:translateY(-50%);width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgba(246,241,231,.82);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .25s,background .2s}
+.carousel__arrow svg{width:1.25rem;height:1.25rem}
+.carousel__arrow--prev{left:max(1rem,env(safe-area-inset-left,0px))}
+.carousel__arrow--next{right:max(1rem,env(safe-area-inset-right,0px))}
+.carousel:hover .carousel__arrow,.carousel:focus-within .carousel__arrow{opacity:1}
+.carousel__arrow:hover{background:var(--paper)}
+.carousel__dots{position:absolute;left:0;right:0;bottom:.9rem;display:flex;justify-content:center;gap:.6rem}
+.carousel__dots button{width:.55rem;height:.55rem;padding:0;border-radius:50%;border:1px solid var(--paper);background:transparent;cursor:pointer;box-shadow:0 0 2px rgba(0,0,0,.35)}
+.carousel__dots button[aria-current]{background:var(--paper)}
+@media (hover:none){.carousel__arrow{display:none}}
 .hero__bar{background:var(--paper)}
 .hero__bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-block:1.5rem}
 .hero__bar p{flex:1 1 20rem;min-width:0}

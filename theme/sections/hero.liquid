@@ -26,12 +26,52 @@
     endif
   endfor
 -%}
+{%- liquid
+  assign slide_count = section.blocks.size
+  if slide_count == 0
+    assign slide_count = 3
+  endif
+  assign delay = section.settings.speed | times: 1000
+-%}
 <section class="hero">
-  {%- if section.settings.image != blank -%}
-    {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '800,1200,1600,2400', sizes: '100vw' }}
-  {%- else -%}
-    <img src="{{ 'sade-hero.jpg' | asset_url }}" width="1600" height="640" alt="Two children in handwoven ikat jackets on a rocky beach at sunset">
-  {%- endif -%}
+  <div class="carousel" data-carousel data-autoplay="{{ section.settings.autoplay }}" data-delay="{{ delay }}" role="region" aria-roledescription="carousel" aria-label="Sade Woven photos">
+    <div class="carousel__track">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="carousel__slide{% if forloop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slide_count }}"{% unless forloop.first %} aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {%- if forloop.first -%}
+                {{ block.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '800,1200,1600,2000,2400', sizes: '100vw', alt: block.settings.alt }}
+              {%- else -%}
+                {{ block.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '800,1200,1600,2000,2400', sizes: '100vw', alt: block.settings.alt }}
+              {%- endif -%}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="carousel__slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <img src="{{ 'sade-hero.jpg' | asset_url }}" width="1600" height="640" fetchpriority="high" alt="Two children in handwoven ikat jackets on a rocky beach at sunset">
+        </div>
+        <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+          <img src="{{ 'sade-hero-2.jpg' | asset_url }}" width="1983" height="793" loading="lazy" alt="Three children laughing in handwoven ikat jackets in tall grass by a wooden fence">
+        </div>
+        <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+          <img src="{{ 'sade-hero-3.jpg' | asset_url }}" width="1983" height="793" loading="lazy" alt="Two children laughing in hooded ikat jackets, walking through long grass in the hills">
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if slide_count > 1 -%}
+      <button class="carousel__arrow carousel__arrow--prev" type="button" data-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button class="carousel__arrow carousel__arrow--next" type="button" data-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="carousel__dots">
+        {%- for i in (1..slide_count) -%}
+          <button type="button" data-dot="{{ forloop.index0 }}" aria-label="Show photo {{ i }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
   <div class="hero__bar">
     <div class="wrap">
       <p class="lede">{{ section.settings.text }}</p>
@@ -43,13 +83,22 @@
   </div>
   <div class="fringe"></div>
 </section>
+<script src="{{ 'carousel.js' | asset_url }}" defer></script>
 {% schema %}
 {
   "name": "Hero",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Banner image" },
+    { "type": "checkbox", "id": "autoplay", "label": "Change photos automatically", "default": true },
+    { "type": "range", "id": "speed", "label": "Seconds per photo", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 },
     { "type": "text", "id": "text", "label": "Text", "default": "Hooded kids jackets and sarongs, handwoven from cotton on wooden looms. Every piece is the only one of its kind." }
   ],
+  "blocks": [
+    { "type": "slide", "name": "Photo", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image", "info": "Use the same shape for every photo: 2400 × 960 px (5:2) is ideal." },
+      { "type": "text", "id": "alt", "label": "Description", "info": "Describes the photo for screen readers and search engines." }
+    ]}
+  ],
+  "max_blocks": 8,
   "presets": [{ "name": "Hero" }]
 }
 {% endschema %}

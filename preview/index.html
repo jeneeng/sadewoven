@@ -50,6 +50,22 @@ p{margin:0}
 
 /* hero */
 .hero img{width:100%}
+/* hero carousel: photos cross-fade in one 5:2 frame */
+.carousel{position:relative;overflow:hidden;background:var(--paper)}
+.carousel__track{display:grid;aspect-ratio:5/2}
+.carousel__slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.carousel__slide.is-active{opacity:1;visibility:visible;transition:opacity .8s ease}
+.carousel__slide img,.carousel__slide svg{width:100%;height:100%;object-fit:cover;display:block}
+.carousel__arrow{position:absolute;top:50%;transform:translateY(-50%);width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgba(246,241,231,.82);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .25s,background .2s}
+.carousel__arrow svg{width:1.25rem;height:1.25rem}
+.carousel__arrow--prev{left:max(1rem,env(safe-area-inset-left,0px))}
+.carousel__arrow--next{right:max(1rem,env(safe-area-inset-right,0px))}
+.carousel:hover .carousel__arrow,.carousel:focus-within .carousel__arrow{opacity:1}
+.carousel__arrow:hover{background:var(--paper)}
+.carousel__dots{position:absolute;left:0;right:0;bottom:.9rem;display:flex;justify-content:center;gap:.6rem}
+.carousel__dots button{width:.55rem;height:.55rem;padding:0;border-radius:50%;border:1px solid var(--paper);background:transparent;cursor:pointer;box-shadow:0 0 2px rgba(0,0,0,.35)}
+.carousel__dots button[aria-current]{background:var(--paper)}
+@media (hover:none){.carousel__arrow{display:none}}
 .hero__bar{background:var(--paper)}
 .hero__bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-block:1.5rem}
 .hero__bar p{flex:1 1 20rem;min-width:0}
@@ -182,7 +198,15 @@ main:has(> [data-view]:not([hidden]) > section.band:last-child) + footer.site-fo
 <main id="main">
 
 <div data-view="home">
-<section class="hero"><img src="sade-hero.jpg" width="1600" height="640" alt="Two children in handwoven ikat jackets on a rocky beach at sunset">
+<section class="hero"><div class="carousel" data-carousel data-autoplay="true" data-delay="6000" role="region" aria-roledescription="carousel" aria-label="Sade Woven photos"><div class="carousel__track">
+<div class="carousel__slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="sade-hero.jpg" width="1600" height="640" alt="Two children in handwoven ikat jackets on a rocky beach at sunset"></div>
+<div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true"><img src="sade-hero-2.jpg" width="1983" height="793" loading="lazy" alt="Three children laughing in handwoven ikat jackets in tall grass by a wooden fence"></div>
+<div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true"><img src="sade-hero-3.jpg" width="1983" height="793" loading="lazy" alt="Two children laughing in hooded ikat jackets, walking through long grass in the hills"></div>
+</div>
+<button class="carousel__arrow carousel__arrow--prev" type="button" data-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<button class="carousel__arrow carousel__arrow--next" type="button" data-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<div class="carousel__dots"><button type="button" data-dot="0" aria-label="Show photo 1" aria-current="true"></button><button type="button" data-dot="1" aria-label="Show photo 2"></button><button type="button" data-dot="2" aria-label="Show photo 3"></button></div>
+</div>
   <div class="hero__bar"><div class="wrap"><p class="lede">Hooded kids jackets and sarongs, handwoven from cotton on wooden looms. Every piece is the only one of its kind.</p>
   <div class="btn-row"><a class="btn" href="#jackets">Shop kids jackets</a><a class="btn btn--ghost" href="#sarongs">Shop sarongs</a></div></div></div>
   <div class="fringe"></div></section>
@@ -228,18 +252,18 @@ main:has(> [data-view]:not([hidden]) > section.band:last-child) + footer.site-fo
     <div>
       <details><summary>Size guide</summary><div class="stack"><div class="table-scroll">
   <table>
-    <thead><tr><th scope="col">Measured flat, in cm</th><th scope="col">Size 2–4</th><th scope="col">Size 4–6</th></tr></thead>
+    <thead><tr><th scope="col">Measured flat, in cm</th><th scope="col">0–2</th><th scope="col">2–4</th><th scope="col">4–6</th><th scope="col">6–8</th></tr></thead>
     <tbody>
-      <tr><td>Width, side to side</td><td>39</td><td>42</td></tr>
-      <tr><td>Shoulder, seam to seam</td><td>36</td><td>38</td></tr>
-      <tr><td>Sleeve, shoulder seam to cuff</td><td>25</td><td>30</td></tr>
-      <tr><td>Body length, shoulder to hem</td><td>42</td><td>48</td></tr>
-      <tr><td>Fringe</td><td>6</td><td>6</td></tr>
-      <tr><td>Overall length with fringe</td><td>48</td><td>54</td></tr>
+      <tr><td>Width, side to side</td><td>36</td><td>39</td><td>42</td><td>45</td></tr>
+      <tr><td>Shoulder, seam to seam</td><td>34</td><td>36</td><td>38</td><td>40</td></tr>
+      <tr><td>Sleeve, shoulder seam to cuff</td><td>21</td><td>25</td><td>30</td><td>34</td></tr>
+      <tr><td>Body length, shoulder to hem</td><td>36</td><td>42</td><td>48</td><td>54</td></tr>
+      <tr><td>Fringe</td><td>5</td><td>6</td><td>6</td><td>6</td></tr>
+      <tr><td>Overall length with fringe</td><td>41</td><td>48</td><td>54</td><td>60</td></tr>
     </tbody>
   </table>
 </div>
-<p class="note">Relaxed, boxy fit with a drop shoulder, so the shoulder seam sits down the upper arm. Each jacket is cut and sewn by hand, so allow a centimetre or two either way.</p>
+<p class="note">Sizes are in years. Relaxed, boxy fit with a drop shoulder, so the shoulder seam sits down the upper arm. Each jacket is cut and sewn by hand, so allow a centimetre or two either way.</p>
 </div></details>
       <details><summary>Care</summary><div class="stack"><ul class="care-list">
   <li>Cold hand wash, separately</li>
@@ -277,18 +301,18 @@ main:has(> [data-view]:not([hidden]) > section.band:last-child) + footer.site-fo
   <div class="split" style="align-items:start">
     <div class="stack stack--lg"><h2>Jacket sizes</h2><p>Jackets are unisex and come in four sizes: 0–2, 2–4, 4–6 and 6–8 years.</p><div class="table-scroll">
   <table>
-    <thead><tr><th scope="col">Measured flat, in cm</th><th scope="col">Size 2–4</th><th scope="col">Size 4–6</th></tr></thead>
+    <thead><tr><th scope="col">Measured flat, in cm</th><th scope="col">0–2</th><th scope="col">2–4</th><th scope="col">4–6</th><th scope="col">6–8</th></tr></thead>
     <tbody>
-      <tr><td>Width, side to side</td><td>39</td><td>42</td></tr>
-      <tr><td>Shoulder, seam to seam</td><td>36</td><td>38</td></tr>
-      <tr><td>Sleeve, shoulder seam to cuff</td><td>25</td><td>30</td></tr>
-      <tr><td>Body length, shoulder to hem</td><td>42</td><td>48</td></tr>
-      <tr><td>Fringe</td><td>6</td><td>6</td></tr>
-      <tr><td>Overall length with fringe</td><td>48</td><td>54</td></tr>
+      <tr><td>Width, side to side</td><td>36</td><td>39</td><td>42</td><td>45</td></tr>
+      <tr><td>Shoulder, seam to seam</td><td>34</td><td>36</td><td>38</td><td>40</td></tr>
+      <tr><td>Sleeve, shoulder seam to cuff</td><td>21</td><td>25</td><td>30</td><td>34</td></tr>
+      <tr><td>Body length, shoulder to hem</td><td>36</td><td>42</td><td>48</td><td>54</td></tr>
+      <tr><td>Fringe</td><td>5</td><td>6</td><td>6</td><td>6</td></tr>
+      <tr><td>Overall length with fringe</td><td>41</td><td>48</td><td>54</td><td>60</td></tr>
     </tbody>
   </table>
 </div>
-<p class="note">Relaxed, boxy fit with a drop shoulder, so the shoulder seam sits down the upper arm. Each jacket is cut and sewn by hand, so allow a centimetre or two either way.</p>
+<p class="note">Sizes are in years. Relaxed, boxy fit with a drop shoulder, so the shoulder seam sits down the upper arm. Each jacket is cut and sewn by hand, so allow a centimetre or two either way.</p>
 
       <h2>Sarongs</h2><p>Each sarong measures 2.4 m long by 1.2 m wide, for adults or kids. Wear it, spread it out as a blanket at the beach or park, or use it as a throw on the bed.</p>
       <h2>Caring for handwoven cotton</h2><ul class="care-list">
@@ -332,6 +356,43 @@ main:has(> [data-view]:not([hidden]) > section.band:last-child) + footer.site-fo
   filter('all');
   var b=document.getElementById('add-btn');
   b.addEventListener('click',function(){b.textContent='Checkout works once this is on Shopify';});
+})();
+</script>
+<script>
+(function(){
+  function init(root){
+    if(root.dataset.ready)return; root.dataset.ready='1';
+    var slides=[].slice.call(root.querySelectorAll('.carousel__slide')), dots=[].slice.call(root.querySelectorAll('[data-dot]'));
+    if(slides.length<2)return;
+    var i=0, timer=null, paused=false;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var auto=root.dataset.autoplay==='true'&&!reduce, delay=parseInt(root.dataset.delay,10)||6000;
+    function go(n){
+      i=(n+slides.length)%slides.length;
+      slides.forEach(function(s,k){var on=k===i;s.classList.toggle('is-active',on);if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');
+        var img=s.querySelector('img[loading="lazy"]');if(on&&img)img.loading='eager';});
+      dots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
+    }
+    function stop(){clearInterval(timer);timer=null;}
+    function start(){stop();if(auto&&!paused&&!document.hidden)timer=setInterval(function(){go(i+1);},delay);}
+    root.querySelector('[data-prev]').addEventListener('click',function(){go(i-1);start();});
+    root.querySelector('[data-next]').addEventListener('click',function(){go(i+1);start();});
+    dots.forEach(function(d){d.addEventListener('click',function(){go(parseInt(d.dataset.dot,10));start();});});
+    root.addEventListener('mouseenter',function(){paused=true;stop();});
+    root.addEventListener('mouseleave',function(){paused=false;start();});
+    root.addEventListener('focusin',function(){paused=true;stop();});
+    root.addEventListener('focusout',function(e){if(!root.contains(e.relatedTarget)){paused=false;start();}});
+    root.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(i-1);start();}if(e.key==='ArrowRight'){go(i+1);start();}});
+    var x0=null,y0=null;
+    root.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+    root.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(dx<0?i+1:i-1);start();}x0=null;},{passive:true});
+    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});
+    start();
+  }
+  function all(){document.querySelectorAll('[data-carousel]').forEach(init);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+  document.addEventListener('shopify:section:load',all);
 })();
 </script>
 
