@@ -1,0 +1,66 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign size_label = ''
+  for tag in product.tags
+    assign t = tag | downcase
+    if t contains 'size'
+      assign size_label = tag
+    endif
+  endfor
+-%}
+<section class="wrap product">
+  <div class="product__gallery">
+    {%- for image in product.images -%}
+      {%- if forloop.first -%}
+        {{ image | image_url: width: 1600 | image_tag: loading: 'eager', alt: image.alt, widths: '500,800,1200,1600', sizes: '(min-width: 800px) 50vw, 100vw' }}
+      {%- else -%}
+        {{ image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: image.alt, widths: '500,800,1200,1600', sizes: '(min-width: 800px) 50vw, 100vw' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endfor -%}
+  </div>
+  <div class="stack stack--lg">
+    <div class="stack">
+      <p class="eyebrow">{{ product.type | default: 'Handwoven in Lombok' }}{% if size_label != blank %} · {{ size_label }}{% endif %}</p>
+      <h1>{{ product.title }}</h1>
+      <p class="product__price">{{ v.price | money }}</p>
+    </div>
+    <p class="one-of-one">{% render 'motif' %}<span>{% if product.available %}One of a kind. This is the only one, and once it sells it is gone.{% else %}This piece has found its home.{% endif %}</span></p>
+    {%- form 'product', product, class: 'stack' -%}
+      {%- if product.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ v.id }}">
+      {%- else -%}
+        <div class="field">
+          <label class="eyebrow" for="variant-{{ section.id }}">Choose</label>
+          <select id="variant-{{ section.id }}" name="id">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}"{% if variant == v %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title }}{% unless variant.available %} (sold){% endunless %}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+      <button class="btn btn--full" type="submit" name="add"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold{% endif %}</button>
+    {%- endform -%}
+    {%- if product.description != blank -%}<div class="rte">{{ product.description }}</div>{%- endif -%}
+    <div>
+      {%- if size_label != blank -%}
+        <details><summary>Size guide</summary><div class="stack">{% render 'size-guide' %}</div></details>
+      {%- endif -%}
+      {%- assign ptype = product.type | downcase -%}
+      {%- if ptype contains 'sarong' -%}
+        <details><summary>Size</summary><div><p>2.4 m long by 1.2 m wide, for adults or kids. Wear it, spread it out as a blanket at the beach or park, or use it as a throw on the bed.</p></div></details>
+      {%- endif -%}
+      <details><summary>Care</summary><div class="stack">{% render 'care-list' %}</div></details>
+      <details><summary>Giving back</summary><div><p>{{ section.settings.giving }}</p></div></details>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "textarea", "id": "giving", "label": "Giving back text", "default": "A percentage of every sale goes back to the village of Sade in Lombok to support its recovery and rebuilding after a devastating fire." }
+  ]
+}
+{% endschema %}

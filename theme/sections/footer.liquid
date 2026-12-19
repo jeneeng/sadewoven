@@ -1,0 +1,57 @@
+{%- liquid
+  assign jackets_url = routes.collections_url | append: '/jackets'
+  assign sarongs_url = routes.collections_url | append: '/sarongs'
+  for c in collections
+    assign c_name = c.title | downcase | append: ' ' | append: c.handle
+    if c_name contains 'sarong'
+      assign sarongs_url = c.url
+    elsif c_name contains 'jacket'
+      assign jackets_url = c.url
+    endif
+  endfor
+  assign story_url = routes.root_url | append: 'pages/our-story'
+  assign story_handles = 'our-story,story,our-story-1,about,about-us' | split: ','
+  for h in story_handles
+    if pages[h].handle != blank
+      assign story_url = pages[h].url
+      break
+    endif
+  endfor
+  assign care_url = routes.root_url | append: 'pages/care-sizing'
+  assign care_handles = 'care-sizing,care-and-sizing,care-sizing-1,care-and-sizing-1,care-size,care-and-size,care,sizing,size-guide,care-guide' | split: ','
+  for h in care_handles
+    if pages[h].handle != blank
+      assign care_url = pages[h].url
+      break
+    endif
+  endfor
+-%}
+<footer class="site-footer">
+  <div class="fringe"></div>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        {% render 'motif' %}
+        <p class="lede">Wear the story. Support the makers.</p>
+        <p class="note">Handwoven in Lombok, Indonesia.</p>
+      </div>
+      <div>
+        <h2>Shop</h2>
+        <a href="{{ jackets_url }}">Kids jackets</a>
+        <a href="{{ sarongs_url }}">Sarongs</a>
+        <a href="{{ story_url }}">Our story</a>
+        <a href="{{ care_url }}">Care &amp; sizing</a>
+      </div>
+      <div>
+        <h2>Order or enquire</h2>
+        {%- if settings.instagram != blank -%}<a href="https://instagram.com/{{ settings.instagram | remove: '@' }}">Instagram @{{ settings.instagram | remove: '@' }}</a>{%- endif -%}
+        {%- if settings.whatsapp != blank -%}<a href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' }}">WhatsApp {{ settings.whatsapp }}</a>{%- endif -%}
+        {%- if settings.email != blank -%}<a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{%- endif -%}
+      </div>
+    </div>
+    <p class="footer-line"><span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span><span>Ships within Australia. Prices in AUD.</span></p>
+  </div>
+</footer>
+{% schema %}
+{ "name": "Footer", "settings": [] }
+{% endschema %}

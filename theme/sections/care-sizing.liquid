@@ -1,0 +1,28 @@
+<section class="wrap section">
+  <header class="page-head stack">
+    <p class="eyebrow">Care &amp; sizing</p>
+    <h1>{{ page.title | default: 'Care & sizing' }}</h1>
+  </header>
+  <div class="split" style="align-items:start">
+    <div class="stack stack--lg">
+      <h2>Jacket sizes</h2>
+      <p>Jackets are unisex and come in two sizes: 2–4 years and 4–6 years.</p>
+      {% render 'size-guide' %}
+      <h2>Sarongs</h2>
+      <p>Each sarong measures 2.4 m long by 1.2 m wide, for adults or kids. Wear it, spread it out as a blanket at the beach or park, or use it as a throw on the bed.</p>
+      <h2>Caring for handwoven cotton</h2>
+      {% render 'care-list' %}
+      {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'sade-care-label.jpg' | asset_url }}" width="800" height="1200" loading="lazy" alt="Sade care label: cold hand wash separately, do not bleach, do not tumble dry, cool iron on reverse, hang dry in shade">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Care and sizing", "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }] }
+{% endschema %}

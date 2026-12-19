@@ -1,0 +1,8 @@
+[
+  { "name": "theme_info", "theme_name": "Sade Woven", "theme_version": "1.0.0", "theme_author": "Sade Woven", "theme_documentation_url": "https://sadewoven.com", "theme_support_url": "https://sadewoven.com" },
+  { "name": "Contact", "settings": [
+    { "type": "text", "id": "instagram", "label": "Instagram handle", "default": "sadewoven" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp number", "default": "+61 490 459 069" },
+    { "type": "text", "id": "email", "label": "Email", "default": "sadewoven@gmail.com" }
+  ]}
+]

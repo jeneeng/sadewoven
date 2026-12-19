@@ -1,0 +1,63 @@
+{%- liquid
+  assign jackets_url = routes.collections_url | append: '/jackets'
+  assign sarongs_url = routes.collections_url | append: '/sarongs'
+  for c in collections
+    assign c_name = c.title | downcase | append: ' ' | append: c.handle
+    if c_name contains 'sarong'
+      assign sarongs_url = c.url
+    elsif c_name contains 'jacket'
+      assign jackets_url = c.url
+    endif
+  endfor
+  assign story_url = routes.root_url | append: 'pages/our-story'
+  assign story_handles = 'our-story,story,our-story-1,about,about-us' | split: ','
+  for h in story_handles
+    if pages[h].handle != blank
+      assign story_url = pages[h].url
+      break
+    endif
+  endfor
+  assign care_url = routes.root_url | append: 'pages/care-sizing'
+  assign care_handles = 'care-sizing,care-and-sizing,care-sizing-1,care-and-sizing-1,care-size,care-and-size,care,sizing,size-guide,care-guide' | split: ','
+  for h in care_handles
+    if pages[h].handle != blank
+      assign care_url = pages[h].url
+      break
+    endif
+  endfor
+-%}
+{%- if section.settings.announcement != blank -%}
+  <p class="announce">{{ section.settings.announcement }}</p>
+{%- endif -%}
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a class="wordmark" href="{{ routes.root_url }}">
+      <span class="wordmark__name">Sade</span>
+      {% render 'motif' %}
+    </a>
+    <a class="cart-link" href="{{ routes.cart_url }}">Bag ({{ cart.item_count }})</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {%- if section.settings.menu != blank -%}
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ jackets_url }}">Kids jackets</a>
+        <a href="{{ sarongs_url }}">Sarongs</a>
+        <a href="{{ story_url }}">Our story</a>
+        <a href="{{ care_url }}">Care &amp; sizing</a>
+      {%- endif -%}
+    </nav>
+  </div>
+</header>
+<script>(function(){document.documentElement.classList.add('js');var b=document.querySelector('.menu-toggle'),n=document.getElementById('site-nav');if(!b||!n)return;function set(o){b.setAttribute('aria-expanded',o?'true':'false');n.classList.toggle('is-open',o);}b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true');});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});})();</script>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement bar", "default": "A percentage of every sale goes back to the village of Sade" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use the built-in links: Kids jackets, Sarongs, Our story, Care & sizing." }
+  ]
+}
+{% endschema %}

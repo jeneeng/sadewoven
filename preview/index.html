@@ -1,0 +1,320 @@
+<title>Sade Woven Shop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap">
+<style>
+/* Sade Woven. Layout: a woven label made into a shop. Centred wordmark, quiet linen ground, photos lead, fringe edges close each band. */
+:root{
+  --linen:#ece5d6; --paper:#f6f1e7; --ink:#2a2420; --ink-soft:#6a5f54;
+  --maroon:#6b1d2a; --sage:#cdd7c4; --olive:#555b41; --line:rgba(42,36,32,.2);
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --label:"Jost","Century Gothic","Avenir Next",system-ui,sans-serif;
+  --gap:clamp(1rem,2.5vw,2rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--linen);color:var(--ink);font-family:var(--label);font-size:1rem;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,4.5vw,3.25rem)}
+h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+h3{font-size:1.3rem}
+p{margin:0}
+.wrap{max-width:74rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap--narrow{max-width:44rem}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem 1rem;z-index:20}
+.eyebrow,.nav a,.btn,.card__meta,.badge,.filters a,.cart-link,.announce,.wordmark__sub,.site-footer h2,th{font-family:var(--label);text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:400}
+.eyebrow{color:var(--ink-soft)}
+.stack{display:flex;flex-direction:column;gap:1rem}
+.stack--lg{gap:1.75rem}
+.center{text-align:center;align-items:center}
+.lede{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.45}
+.rte p+p{margin-top:1em}
+.rte a{color:var(--maroon)}
+
+/* header */
+.announce{background:var(--olive);color:var(--paper);text-align:center;padding:.6rem 1rem;font-size:.66rem}
+.site-header__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.75rem 1rem;padding-block:1.5rem 1rem}
+.wordmark{grid-column:2;display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:.15rem}
+.wordmark__name{font-family:var(--display);font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;line-height:1}
+.wordmark .motif{color:var(--ink);width:1.7rem;height:1.7rem;margin-top:.35rem}
+.cart-link{grid-column:3;justify-self:end;text-decoration:none}
+.nav{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.75rem;border-block:1px solid var(--line);padding-block:.8rem}
+.nav a{text-decoration:none;padding-block:.15rem;border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--maroon);color:var(--maroon)}
+
+/* fringe: the hem of every piece, used to close a band */
+.fringe{height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--paper) 5px 7px,transparent 7px 10px,var(--maroon) 10px 12px,transparent 12px 15px,var(--paper) 15px 17px,transparent 17px 20px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.motif{width:1.6rem;height:1.6rem;color:var(--maroon)}
+
+/* hero */
+.hero img{width:100%}
+.hero__bar{background:var(--paper)}
+.hero__bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-block:1.5rem}
+.hero__bar p{flex:1 1 20rem;min-width:0}
+
+/* buttons */
+.btn{display:inline-block;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:.95rem 1.8rem;text-decoration:none;cursor:pointer;border-radius:0;transition:background .2s,color .2s}
+.btn:hover{background:var(--maroon);border-color:var(--maroon)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{color:var(--paper)}
+.btn[disabled]{background:transparent;color:var(--ink-soft);border-color:var(--line);cursor:default}
+.btn--full{width:100%;text-align:center}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* sections */
+.section{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:var(--gap)}
+.section-head a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.page-head{margin-bottom:var(--gap);max-width:42rem}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--gap)}
+.card{display:flex;flex-direction:column;gap:.8rem;text-decoration:none;min-width:0}
+.card__media{position:relative;aspect-ratio:4/5;background:var(--paper);overflow:hidden}
+.card__media img,.card__media svg{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card__media img{transform:scale(1.03)}
+.card--sold .card__media img{opacity:.55}
+.badge{position:absolute;left:.75rem;top:.75rem;background:var(--paper);padding:.3rem .65rem;font-size:.62rem}
+.card__title{font-size:1.2rem}
+.card__meta{display:flex;justify-content:space-between;gap:1rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.empty{border:1px dashed var(--line);padding:2.5rem 1.5rem;text-align:center;color:var(--ink-soft)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--gap)}
+.filters a{border:1px solid var(--line);padding:.5rem 1rem;text-decoration:none}
+.filters a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pagination{display:flex;justify-content:center;gap:1rem;margin-top:var(--gap)}
+
+/* values row */
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--gap);border-block:1px solid var(--line);padding-block:2rem}
+.values div{display:flex;flex-direction:column;gap:.35rem}
+.values h3{font-size:1.15rem}
+.values p{font-size:.92rem;color:var(--ink-soft)}
+
+/* split + band */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.split>*{min-width:0}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.band{background:var(--sage)}
+.band .wrap{padding-block:clamp(2.5rem,6vw,4rem)}
+.band figure{margin:0;display:flex;flex-direction:column;gap:.5rem}
+.band .split img{aspect-ratio:3/2}
+.band blockquote{margin:0;font-family:var(--display);font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.3;max-width:34rem;text-wrap:balance}
+
+.making-video{margin:0;display:flex;flex-direction:column;gap:.5rem;width:100%;max-width:24rem;justify-self:center}
+.making-video video,.making-video img{width:100%;height:auto;background:var(--paper)}
+.video-slot{aspect-ratio:16/9;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;color:var(--ink-soft)}
+/* product page */
+.product{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(1.5rem,4vw,3rem);align-items:start}
+.product>*{min-width:0}
+.product__gallery{display:grid;gap:.75rem}
+.product__gallery img{width:100%;background:var(--paper)}
+.product__price{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.one-of-one{display:flex;gap:.75rem;align-items:center;border-block:1px solid var(--line);padding-block:.9rem;font-size:.95rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+select{font:inherit;padding:.8rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:0}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding-block:1rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1rem;letter-spacing:0}
+details[open] summary::after{content:"–"}
+details>div{padding-bottom:1.25rem}
+
+/* size table + care */
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.65rem .75rem .65rem 0;border-bottom:1px solid var(--line)}
+th{font-size:.66rem}
+td:not(:first-child),th:not(:first-child){text-align:right;padding-right:0;white-space:nowrap}
+.note{font-size:.88rem;color:var(--ink-soft)}
+.care-list{list-style:none;margin:0;padding:0}
+.care-list li{padding-block:.6rem;border-bottom:1px solid var(--line)}
+
+/* cart */
+.cart-item{display:grid;grid-template-columns:5rem 1fr auto;gap:1rem;align-items:center;padding-block:1rem;border-bottom:1px solid var(--line)}
+.cart-item img{width:5rem;aspect-ratio:4/5;object-fit:cover}
+.cart-total{display:flex;justify-content:space-between;font-size:1.2rem;padding-block:1.25rem}
+
+/* footer */
+.site-footer{background:var(--paper);margin-top:clamp(2rem,6vw,4rem)}
+.site-footer .wrap{padding-block:2.5rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:2rem}
+.footer-grid>div{display:flex;flex-direction:column;gap:.5rem;min-width:0;overflow-wrap:anywhere}
+.site-footer h2{color:var(--ink-soft)}
+.site-footer a{text-decoration:none}
+.site-footer a:hover{color:var(--maroon)}
+.footer-line{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+.menu-toggle{display:none;grid-column:1;grid-row:1;justify-self:start;width:2.75rem;height:2.75rem;margin-left:-.5rem;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.menu-toggle span{display:block;width:1.4rem;height:1.5px;background:currentColor;transition:transform .2s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.wordmark,.cart-link{grid-row:1}
+@media (max-width:40rem){
+  .site-header__inner{padding-block:.9rem .75rem;gap:0 .5rem}
+  .wordmark__name{font-size:1.6rem}
+  .wordmark .motif{width:1.4rem;height:1.4rem}
+  .cart-link{font-size:.66rem;letter-spacing:.14em}
+  .js .menu-toggle{display:flex}
+  .nav{gap:.4rem 1.1rem;margin-top:.75rem}
+  .js .nav{display:none}
+  .js .nav.is-open{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:0;text-align:center}
+  .js .nav.is-open a{padding-block:.95rem;border-bottom:1px solid var(--line);font-size:.78rem}
+  .js .nav.is-open a:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.preview-note{background:var(--ink);color:var(--paper);text-align:center;font-size:.75rem;padding:.5rem 1rem}
+</style>
+<p class="preview-note">Design preview with sample pieces. The live shop runs on Shopify, where the bag and checkout work.</p>
+<p class="announce">A percentage of every sale goes back to the village of Sade</p>
+<header class="site-header"><div class="wrap site-header__inner">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <a class="wordmark" href="#home"><span class="wordmark__name">Sade</span><svg class="motif" viewBox="-190 -190 380 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="10"><path d="M0-179 50-121 0-63-50-121Z"/><path d="M0 63 50 121 0 179-50 121Z"/><path d="M-121-58-71 0-121 58-171 0Z"/><path d="M121-58 171 0 121 58 71 0Z"/><path d="M-85-85 85 85M85-85-85 85" stroke-width="13"/></g></svg></a>
+  <a class="cart-link" href="#home">Bag (0)</a>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="#jackets">Kids jackets</a><a href="#sarongs">Sarongs</a><a href="#story">Our story</a><a href="#care">Care &amp; sizing</a></nav>
+</div></header>
+<script>(function(){document.documentElement.classList.add('js');var b=document.querySelector('.menu-toggle'),n=document.getElementById('site-nav');if(!b||!n)return;function set(o){b.setAttribute('aria-expanded',o?'true':'false');n.classList.toggle('is-open',o);}b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true');});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});})();</script>
+<main id="main">
+
+<div data-view="home">
+<section class="hero"><img src="sade-hero.jpg" width="1600" height="640" alt="Two children in handwoven ikat jackets on a rocky beach at sunset">
+  <div class="hero__bar"><div class="wrap"><p class="lede">Hooded kids jackets and sarongs, handwoven from cotton on wooden looms. Every piece is the only one of its kind.</p>
+  <div class="btn-row"><a class="btn" href="#jackets">Shop kids jackets</a><a class="btn btn--ghost" href="#sarongs">Shop sarongs</a></div></div></div>
+  <div class="fringe"></div></section>
+<section class="wrap section"><div class="section-head"><div class="stack"><p class="eyebrow">One of a kind · Sizes 2–4 and 4–6</p><h2>Kids jackets</h2></div><a href="#jackets">See all</a></div>
+  <div class="grid"><a class="card" href="#piece"><div class="card__media"><img src="sade-jacket-maroon.jpg" alt="Maroon hooded ikat jacket with fringe hem" loading="lazy"></div><h3 class="card__title">Maroon ikat hooded jacket</h3><p class="card__meta"><span>Size 2–4</span><span>$49.95</span></p></a><a class="card" href="#piece"><div class="card__media"><img src="sade-jacket-cream.jpg" alt="Cream hooded ikat jacket with indigo and saffron stripes" loading="lazy"></div><h3 class="card__title">Indigo and saffron hooded jacket</h3><p class="card__meta"><span>Size 4–6</span><span>$49.95</span></p></a><a class="card card--sold" href="#piece"><div class="card__media"><img src="sade-jacket-cream.jpg" alt="Cream hooded ikat jacket, sold" loading="lazy"><span class="badge">Sold</span></div><h3 class="card__title">Sea stripe hooded jacket</h3><p class="card__meta"><span>Size 2–4</span><span>$49.95</span></p></a></div></section>
+<section class="wrap section"><div class="values">
+  <div><h3>Handwoven ikat</h3><p>Cotton thread, woven by hand on a wooden loom in Lombok.</p></div>
+  <div><h3>Hooded and easy</h3><p>A relaxed, boxy fit with wide sleeves and a fringed hem. Unisex.</p></div>
+  <div><h3>All-season wear</h3><p>Over swimmers at the beach in summer, over a jumper in winter.</p></div>
+  <div><h3>Only one of each</h3><p>Every colour and pattern is made once. When it sells, it is gone.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="split">
+  <div class="stack stack--lg"><svg class="motif" viewBox="-190 -190 380 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="10"><path d="M0-179 50-121 0-63-50-121Z"/><path d="M0 63 50 121 0 179-50 121Z"/><path d="M-121-58-71 0-121 58-171 0Z"/><path d="M121-58 171 0 121 58 71 0Z"/><path d="M-85-85 85 85M85-85-85 85" stroke-width="13"/></g></svg><blockquote>A little piece of Lombok, with a bigger purpose.</blockquote>
+  <p>The village of Sade recently suffered a devastating fire. A percentage of every sale goes back to the village to support its recovery and rebuilding.</p>
+  <div><a class="btn btn--ghost" href="#story">Read our story</a></div></div>
+  <figure><img src="sade-village.jpg" width="650" height="433" loading="lazy" alt="Aerial view of the village of Sade after the fire, with burnt-out homes and villagers among the ruins"><figcaption class="note">The village of Sade after the fire.</figcaption></figure>
+</div></div><div class="fringe"></div></section>
+<section class="wrap section"><div class="section-head"><div class="stack"><p class="eyebrow">2.4 m × 1.2 m · Adults or kids</p><h2>Sarongs</h2></div><a href="#sarongs">See all</a></div>
+  <div class="grid"><a class="card" href="#sarongs"><div class="card__media"><img src="sade-fabric.jpg" alt="Rose and maroon ikat sarong with fringe" loading="lazy"></div><h3 class="card__title">Rose and maroon ikat sarong</h3><p class="card__meta"><span>2.4 × 1.2 m</span><span>$109.00</span></p></a></div></section>
+</div>
+
+<div data-view="jackets" hidden><section class="wrap section">
+  <header class="page-head stack"><p class="eyebrow">Handwoven in Lombok · One of a kind</p><h1>Kids jackets</h1>
+  <p class="lede">Unisex hooded jackets in sizes 2–4 and 4–6. Each colour and pattern exists once.</p></header>
+  <nav class="filters" aria-label="Filter"><a href="#jackets" aria-current="true">All</a><a href="#jackets">Size 2–4</a><a href="#jackets">Size 4–6</a></nav>
+  <div class="grid"><a class="card" href="#piece"><div class="card__media"><img src="sade-jacket-maroon.jpg" alt="Maroon hooded ikat jacket with fringe hem" loading="lazy"></div><h3 class="card__title">Maroon ikat hooded jacket</h3><p class="card__meta"><span>Size 2–4</span><span>$49.95</span></p></a><a class="card" href="#piece"><div class="card__media"><img src="sade-jacket-cream.jpg" alt="Cream hooded ikat jacket with indigo and saffron stripes" loading="lazy"></div><h3 class="card__title">Indigo and saffron hooded jacket</h3><p class="card__meta"><span>Size 4–6</span><span>$49.95</span></p></a><a class="card card--sold" href="#piece"><div class="card__media"><img src="sade-jacket-cream.jpg" alt="Cream hooded ikat jacket, sold" loading="lazy"><span class="badge">Sold</span></div><h3 class="card__title">Sea stripe hooded jacket</h3><p class="card__meta"><span>Size 2–4</span><span>$49.95</span></p></a></div></section></div>
+
+<div data-view="sarongs" hidden><section class="wrap section">
+  <header class="page-head stack"><p class="eyebrow">Handwoven in Lombok · One of a kind</p><h1>Sarongs</h1>
+  <p class="lede">2.4 m long by 1.2 m wide, for adults or kids. Wear it, spread it out as a blanket at the beach or park, or use it as a throw on the bed.</p></header>
+  <div class="grid"><a class="card" href="#sarongs"><div class="card__media"><img src="sade-fabric.jpg" alt="Rose and maroon ikat sarong with fringe" loading="lazy"></div><h3 class="card__title">Rose and maroon ikat sarong</h3><p class="card__meta"><span>2.4 × 1.2 m</span><span>$109.00</span></p></a></div></section></div>
+
+<div data-view="piece" hidden><section class="wrap product">
+  <div class="product__gallery"><img src="sade-jacket-maroon.jpg" alt="Maroon hooded ikat jacket laid flat, with a close-up of the Sade label"></div>
+  <div class="stack stack--lg">
+    <div class="stack"><p class="eyebrow">Kids jacket · Size 2–4</p><h1>Maroon ikat hooded jacket</h1><p class="product__price">$49.95</p></div>
+    <p class="one-of-one"><svg class="motif" viewBox="-190 -190 380 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="10"><path d="M0-179 50-121 0-63-50-121Z"/><path d="M0 63 50 121 0 179-50 121Z"/><path d="M-121-58-71 0-121 58-171 0Z"/><path d="M121-58 171 0 121 58 71 0Z"/><path d="M-85-85 85 85M85-85-85 85" stroke-width="13"/></g></svg><span>One of a kind. This is the only one, and once it sells it is gone.</span></p>
+    <button class="btn btn--full" type="button" id="add-btn">Add to bag</button>
+    <div class="rte"><p>Deep maroon cotton with cream stripes and a diamond ikat panel down the front. Hooded, with wide sleeves and a fringed hem.</p></div>
+    <div>
+      <details><summary>Size guide</summary><div class="stack"><div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Measured flat, in cm</th><th scope="col">Size 2–4</th><th scope="col">Size 4–6</th></tr></thead>
+    <tbody>
+      <tr><td>Width, side to side</td><td>39</td><td>42</td></tr>
+      <tr><td>Shoulder, seam to seam</td><td>36</td><td>38</td></tr>
+      <tr><td>Sleeve, shoulder seam to cuff</td><td>25</td><td>30</td></tr>
+      <tr><td>Body length, shoulder to hem</td><td>42</td><td>48</td></tr>
+      <tr><td>Fringe</td><td>6</td><td>6</td></tr>
+      <tr><td>Overall length with fringe</td><td>48</td><td>54</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="note">Relaxed, boxy fit with a drop shoulder, so the shoulder seam sits down the upper arm. Each jacket is cut and sewn by hand, so allow a centimetre or two either way.</p>
+</div></details>
+      <details><summary>Care</summary><div class="stack"><ul class="care-list">
+  <li>Cold hand wash, separately</li>
+  <li>Do not bleach</li>
+  <li>Do not tumble dry</li>
+  <li>Cool iron on reverse</li>
+  <li>Hang dry in shade</li>
+</ul>
+<p class="note">A little care goes a long way.</p>
+</div></details>
+      <details><summary>Giving back</summary><div><p>A percentage of every sale goes back to the village of Sade in Lombok to support its recovery and rebuilding after a devastating fire.</p></div></details>
+    </div>
+  </div></section></div>
+
+<div data-view="story" hidden>
+<section class="wrap section"><div class="split">
+  <div><img src="sade-fabric.jpg" width="1200" height="1600" alt="Folded Lombok ikat cloth in pink and maroon with a Sade woven label"></div>
+  <div class="stack stack--lg"><p class="eyebrow">Our story</p><h1>A little piece of Lombok, with a bigger purpose.</h1>
+  <div class="rte"><p>Sade Woven was born from a love of Indonesian craftsmanship and a desire to help preserve the traditional weaving culture of Lombok.</p><p>Our connection to the village of Sade inspired us to create something meaningful: beautiful pieces that celebrate the skills, heritage and people behind the fabric.</p></div></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="split">
+  <div class="stack stack--lg"><svg class="motif" viewBox="-190 -190 380 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="10"><path d="M0-179 50-121 0-63-50-121Z"/><path d="M0 63 50 121 0 179-50 121Z"/><path d="M-121-58-71 0-121 58-171 0Z"/><path d="M121-58 171 0 121 58 71 0Z"/><path d="M-85-85 85 85M85-85-85 85" stroke-width="13"/></g></svg><blockquote>A percentage of every sale goes back to the village of Sade.</blockquote><div class="rte"><p>Recently, the village suffered a devastating fire, leaving families facing the enormous task of rebuilding their homes and livelihoods from scratch.</p><p>When you buy a Sade Woven piece, you are not just buying something special for your child. You are also helping support the community and the traditions behind it.</p></div></div>
+  <figure><img src="sade-village.jpg" width="650" height="433" loading="lazy" alt="Aerial view of the village of Sade after the fire, with burnt-out homes and villagers among the ruins"><figcaption class="note">The village of Sade after the fire.</figcaption></figure>
+</div></div><div class="fringe"></div></section>
+<section class="wrap section"><div class="split">
+  <div class="stack stack--lg"><h2>Woven by hand on a wooden loom</h2>
+  <div class="rte"><p>Every piece starts as cotton thread. In ikat weaving, the threads are tied and dyed before they go on the loom, which gives the pattern its soft, feathered edges.</p><p>The cloth is then woven by hand on a wooden loom. No two lengths come out the same, so every jacket and sarong is the only one of its kind. When a piece sells, it is gone.</p></div>
+  <p class="lede">Wear the story. Support the makers.</p></div>
+  <figure class="making-video"><video src="sade-weaving.mp4" poster="sade-weaving-poster.jpg" controls autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="A weaver in Lombok working striped cotton cloth on a wooden loom"></video><figcaption class="note">A sarong taking shape on the loom in Lombok.</figcaption></figure>
+</div></section>
+</div>
+
+<div data-view="care" hidden><section class="wrap section">
+  <header class="page-head stack"><p class="eyebrow">Care &amp; sizing</p><h1>Care &amp; sizing</h1></header>
+  <div class="split" style="align-items:start">
+    <div class="stack stack--lg"><h2>Jacket sizes</h2><p>Jackets are unisex and come in two sizes: 2–4 years and 4–6 years.</p><div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Measured flat, in cm</th><th scope="col">Size 2–4</th><th scope="col">Size 4–6</th></tr></thead>
+    <tbody>
+      <tr><td>Width, side to side</td><td>39</td><td>42</td></tr>
+      <tr><td>Shoulder, seam to seam</td><td>36</td><td>38</td></tr>
+      <tr><td>Sleeve, shoulder seam to cuff</td><td>25</td><td>30</td></tr>
+      <tr><td>Body length, shoulder to hem</td><td>42</td><td>48</td></tr>
+      <tr><td>Fringe</td><td>6</td><td>6</td></tr>
+      <tr><td>Overall length with fringe</td><td>48</td><td>54</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="note">Relaxed, boxy fit with a drop shoulder, so the shoulder seam sits down the upper arm. Each jacket is cut and sewn by hand, so allow a centimetre or two either way.</p>
+
+      <h2>Sarongs</h2><p>Each sarong measures 2.4 m long by 1.2 m wide, for adults or kids. Wear it, spread it out as a blanket at the beach or park, or use it as a throw on the bed.</p>
+      <h2>Caring for handwoven cotton</h2><ul class="care-list">
+  <li>Cold hand wash, separately</li>
+  <li>Do not bleach</li>
+  <li>Do not tumble dry</li>
+  <li>Cool iron on reverse</li>
+  <li>Hang dry in shade</li>
+</ul>
+<p class="note">A little care goes a long way.</p>
+</div>
+    <div><img src="sade-care-label.jpg" width="800" height="1200" alt="Sade care label"></div>
+  </div></section></div>
+</main>
+<footer class="site-footer"><div class="fringe"></div><div class="wrap"><div class="footer-grid">
+  <div><svg class="motif" viewBox="-190 -190 380 380" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="10"><path d="M0-179 50-121 0-63-50-121Z"/><path d="M0 63 50 121 0 179-50 121Z"/><path d="M-121-58-71 0-121 58-171 0Z"/><path d="M121-58 171 0 121 58 71 0Z"/><path d="M-85-85 85 85M85-85-85 85" stroke-width="13"/></g></svg><p class="lede">Wear the story. Support the makers.</p><p class="note">Handwoven in Lombok, Indonesia.</p></div>
+  <div><h2>Shop</h2><a href="#jackets">Kids jackets</a><a href="#sarongs">Sarongs</a><a href="#story">Our story</a><a href="#care">Care &amp; sizing</a></div>
+  <div><h2>Order or enquire</h2><a href="https://instagram.com/sadewoven">Instagram @sadewoven</a><span>WhatsApp +61 490 459 069</span><span>sadewoven@gmail.com</span></div>
+</div><p class="footer-line"><span>&copy; 2026 Sade Woven</span><span>Ships within Australia. Prices in AUD.</span></p></div></footer>
+<script>
+(function(){
+  var views=document.querySelectorAll('[data-view]'),links=document.querySelectorAll('.nav a');
+  function show(){
+    var name=(location.hash||'#home').slice(1),found=false;
+    views.forEach(function(v){if(v.dataset.view===name)found=true;});
+    if(!found)name='home';
+    views.forEach(function(v){v.hidden=v.dataset.view!==name;});
+    links.forEach(function(a){if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);show();
+  var b=document.getElementById('add-btn');
+  b.addEventListener('click',function(){b.textContent='Checkout works once this is on Shopify';});
+})();
+</script>

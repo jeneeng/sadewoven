@@ -1,0 +1,37 @@
+{%- liquid
+  assign jackets_url = routes.collections_url | append: '/jackets'
+  assign sarongs_url = routes.collections_url | append: '/sarongs'
+  for c in collections
+    assign c_name = c.title | downcase | append: ' ' | append: c.handle
+    if c_name contains 'sarong'
+      assign sarongs_url = c.url
+    elsif c_name contains 'jacket'
+      assign jackets_url = c.url
+    endif
+  endfor
+  assign story_url = routes.root_url | append: 'pages/our-story'
+  assign story_handles = 'our-story,story,our-story-1,about,about-us' | split: ','
+  for h in story_handles
+    if pages[h].handle != blank
+      assign story_url = pages[h].url
+      break
+    endif
+  endfor
+  assign care_url = routes.root_url | append: 'pages/care-sizing'
+  assign care_handles = 'care-sizing,care-and-sizing,care-sizing-1,care-and-sizing-1,care-size,care-and-size,care,sizing,size-guide,care-guide' | split: ','
+  for h in care_handles
+    if pages[h].handle != blank
+      assign care_url = pages[h].url
+      break
+    endif
+  endfor
+-%}
+<section class="wrap wrap--narrow section stack stack--lg center">
+  {% render 'motif' %}
+  <h1>We can't find that page</h1>
+  <p>It may have been a one-of-a-kind piece that has since sold.</p>
+  <a class="btn" href="{{ jackets_url }}">Shop kids jackets</a>
+</section>
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

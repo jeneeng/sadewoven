@@ -1,0 +1,11 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gift card – {{ shop.name }}</title>{{ 'sade.css' | asset_url | stylesheet_tag }}{{ content_for_header }}</head>
+<body><main class="wrap wrap--narrow section stack stack--lg center">
+  <span class="wordmark"><span class="wordmark__name">Sade</span>{% render 'motif' %}</span>
+  <h1>{{ gift_card.balance | money }} gift card</h1>
+  <p class="lede">{{ gift_card.code | format_code }}</p>
+  <a class="btn" href="{{ shop.url }}">Start shopping</a>
+</main></body>
+</html>

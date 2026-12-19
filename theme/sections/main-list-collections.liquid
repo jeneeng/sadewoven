@@ -1,0 +1,17 @@
+<section class="wrap section">
+  <header class="page-head"><h1>Shop</h1></header>
+  <div class="grid">
+    {%- for collection in collections -%}
+      <a class="card" href="{{ collection.url }}">
+        <div class="card__media">
+          {%- assign img = collection.featured_image | default: collection.products.first.featured_image -%}
+          {%- if img -%}{{ img | image_url: width: 900 | image_tag: loading: 'lazy', alt: collection.title }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag }}{%- endif -%}
+        </div>
+        <h3 class="card__title">{{ collection.title }}</h3>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

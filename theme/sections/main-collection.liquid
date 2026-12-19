@@ -1,0 +1,30 @@
+{%- paginate collection.products by 24 -%}
+<section class="wrap section">
+  <header class="page-head stack">
+    <p class="eyebrow">Handwoven in Lombok · One of a kind</p>
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}<div class="rte lede">{{ collection.description }}</div>{%- endif -%}
+  </header>
+  {%- if collection.all_tags.size > 1 -%}
+    <nav class="filters" aria-label="Filter">
+      <a href="{{ collection.url }}"{% if current_tags == blank %} aria-current="true"{% endif %}>All</a>
+      {%- for tag in collection.all_tags -%}
+        <a href="{{ collection.url }}/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="true"{% endif %}>{{ tag }}</a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+  {%- if collection.products.size > 0 -%}
+    <div class="grid">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <p class="empty">New pieces are on the loom. Check back soon.</p>
+  {%- endif -%}
+  {%- if paginate.pages > 1 -%}<div class="pagination">{{ paginate | default_pagination }}</div>{%- endif -%}
+</section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Collection", "settings": [] }
+{% endschema %}

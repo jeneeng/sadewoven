@@ -1,0 +1,54 @@
+{%- liquid
+  assign jackets_url = routes.collections_url | append: '/jackets'
+  assign sarongs_url = routes.collections_url | append: '/sarongs'
+  for c in collections
+    assign c_name = c.title | downcase | append: ' ' | append: c.handle
+    if c_name contains 'sarong'
+      assign sarongs_url = c.url
+    elsif c_name contains 'jacket'
+      assign jackets_url = c.url
+    endif
+  endfor
+  assign story_url = routes.root_url | append: 'pages/our-story'
+  assign story_handles = 'our-story,story,our-story-1,about,about-us' | split: ','
+  for h in story_handles
+    if pages[h].handle != blank
+      assign story_url = pages[h].url
+      break
+    endif
+  endfor
+  assign care_url = routes.root_url | append: 'pages/care-sizing'
+  assign care_handles = 'care-sizing,care-and-sizing,care-sizing-1,care-and-sizing-1,care-size,care-and-size,care,sizing,size-guide,care-guide' | split: ','
+  for h in care_handles
+    if pages[h].handle != blank
+      assign care_url = pages[h].url
+      break
+    endif
+  endfor
+-%}
+<section class="wrap wrap--narrow section stack stack--lg">
+  <h1>Your bag</h1>
+  {%- if cart.item_count == 0 -%}
+    <p class="empty">Your bag is empty.</p>
+    <div><a class="btn" href="{{ jackets_url }}">Shop kids jackets</a></div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      {%- for item in cart.items -%}
+        <div class="cart-item">
+          {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: alt: item.title }}{%- else -%}<span></span>{%- endif -%}
+          <div>
+            <a href="{{ item.url }}"><strong>{{ item.product.title }}</strong></a>
+            <p class="note">{% unless item.variant.title contains 'Default' %}{{ item.variant.title }} · {% endunless %}Qty {{ item.quantity }} · <a href="{{ item.url_to_remove }}">Remove</a></p>
+          </div>
+          <span>{{ item.final_line_price | money }}</span>
+        </div>
+      {%- endfor -%}
+      <p class="cart-total"><span>Subtotal</span><span>{{ cart.total_price | money_with_currency }}</span></p>
+      <p class="note" style="margin-bottom:1rem">Shipping is calculated at checkout.</p>
+      <button class="btn btn--full" type="submit" name="checkout">Checkout</button>
+    </form>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

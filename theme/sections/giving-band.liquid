@@ -1,0 +1,61 @@
+{%- liquid
+  assign jackets_url = routes.collections_url | append: '/jackets'
+  assign sarongs_url = routes.collections_url | append: '/sarongs'
+  for c in collections
+    assign c_name = c.title | downcase | append: ' ' | append: c.handle
+    if c_name contains 'sarong'
+      assign sarongs_url = c.url
+    elsif c_name contains 'jacket'
+      assign jackets_url = c.url
+    endif
+  endfor
+  assign story_url = routes.root_url | append: 'pages/our-story'
+  assign story_handles = 'our-story,story,our-story-1,about,about-us' | split: ','
+  for h in story_handles
+    if pages[h].handle != blank
+      assign story_url = pages[h].url
+      break
+    endif
+  endfor
+  assign care_url = routes.root_url | append: 'pages/care-sizing'
+  assign care_handles = 'care-sizing,care-and-sizing,care-sizing-1,care-and-sizing-1,care-size,care-and-size,care,sizing,size-guide,care-guide' | split: ','
+  for h in care_handles
+    if pages[h].handle != blank
+      assign care_url = pages[h].url
+      break
+    endif
+  endfor
+-%}
+<section class="band">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack stack--lg">
+        {% render 'motif' %}
+        <blockquote>{{ section.settings.quote }}</blockquote>
+        <p>{{ section.settings.text }}</p>
+        <div><a class="btn btn--ghost" href="{{ story_url }}">Read our story</a></div>
+      </div>
+      <figure>
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500,800,1100,1400', sizes: '(min-width: 800px) 50vw, 100vw' }}
+        {%- else -%}
+          <img src="{{ 'sade-village.jpg' | asset_url }}" width="650" height="433" loading="lazy" alt="Aerial view of the village of Sade after the fire, with burnt-out homes and villagers among the ruins">
+        {%- endif -%}
+        {%- if section.settings.caption != blank -%}<figcaption class="note">{{ section.settings.caption }}</figcaption>{%- endif -%}
+      </figure>
+    </div>
+  </div>
+  <div class="fringe"></div>
+</section>
+{% schema %}
+{
+  "name": "Giving back band",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "caption", "label": "Photo caption", "default": "The village of Sade after the fire." },
+    { "type": "text", "id": "quote", "label": "Headline", "default": "A little piece of Lombok, with a bigger purpose." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "The village of Sade recently suffered a devastating fire. A percentage of every sale goes back to the village to support its recovery and rebuilding." }
+  ],
+  "presets": [{ "name": "Giving back band" }]
+}
+{% endschema %}

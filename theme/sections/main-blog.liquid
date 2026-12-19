@@ -1,0 +1,9 @@
+<section class="wrap wrap--narrow section stack stack--lg">
+  <h1>{{ blog.title }}</h1>
+  {%- for article in blog.articles -%}
+    <article class="stack"><h2><a href="{{ article.url }}">{{ article.title }}</a></h2><div class="rte">{{ article.excerpt_or_content | strip_html | truncatewords: 40 }}</div></article>
+  {%- endfor -%}
+</section>
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

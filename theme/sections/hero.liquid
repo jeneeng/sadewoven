@@ -1,0 +1,55 @@
+{%- liquid
+  assign jackets_url = routes.collections_url | append: '/jackets'
+  assign sarongs_url = routes.collections_url | append: '/sarongs'
+  for c in collections
+    assign c_name = c.title | downcase | append: ' ' | append: c.handle
+    if c_name contains 'sarong'
+      assign sarongs_url = c.url
+    elsif c_name contains 'jacket'
+      assign jackets_url = c.url
+    endif
+  endfor
+  assign story_url = routes.root_url | append: 'pages/our-story'
+  assign story_handles = 'our-story,story,our-story-1,about,about-us' | split: ','
+  for h in story_handles
+    if pages[h].handle != blank
+      assign story_url = pages[h].url
+      break
+    endif
+  endfor
+  assign care_url = routes.root_url | append: 'pages/care-sizing'
+  assign care_handles = 'care-sizing,care-and-sizing,care-sizing-1,care-and-sizing-1,care-size,care-and-size,care,sizing,size-guide,care-guide' | split: ','
+  for h in care_handles
+    if pages[h].handle != blank
+      assign care_url = pages[h].url
+      break
+    endif
+  endfor
+-%}
+<section class="hero">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '800,1200,1600,2400', sizes: '100vw' }}
+  {%- else -%}
+    <img src="{{ 'sade-hero.jpg' | asset_url }}" width="1600" height="640" alt="Two children in handwoven ikat jackets on a rocky beach at sunset">
+  {%- endif -%}
+  <div class="hero__bar">
+    <div class="wrap">
+      <p class="lede">{{ section.settings.text }}</p>
+      <div class="btn-row">
+        <a class="btn" href="{{ jackets_url }}">Shop kids jackets</a>
+        <a class="btn btn--ghost" href="{{ sarongs_url }}">Shop sarongs</a>
+      </div>
+    </div>
+  </div>
+  <div class="fringe"></div>
+</section>
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Banner image" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Hooded kids jackets and sarongs, handwoven from cotton on wooden looms. Every piece is the only one of its kind." }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

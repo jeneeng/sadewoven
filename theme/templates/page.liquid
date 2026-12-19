@@ -1,0 +1,7 @@
+{%- if page.handle contains 'story' or page.handle contains 'about' -%}
+  {% section 'story' %}
+{%- elsif page.handle contains 'care' or page.handle contains 'siz' -%}
+  {% section 'care-sizing' %}
+{%- else -%}
+  {% section 'main-page' %}
+{%- endif -%}
