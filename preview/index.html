@@ -167,6 +167,7 @@ td:not(:first-child),th:not(:first-child){text-align:right;padding-right:0;white
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+main:has(> [data-view]:not([hidden]) > section.band:last-child) + footer.site-footer{margin-top:0}
 .preview-note{background:var(--ink);color:var(--paper);text-align:center;font-size:.75rem;padding:.5rem 1rem}
 </style>
 <p class="preview-note">Design preview with sample pieces. The live shop runs on Shopify, where the bag and checkout work.</p>
@@ -200,7 +201,7 @@ td:not(:first-child),th:not(:first-child){text-align:right;padding-right:0;white
   <p>The people of Sade village are at the heart of Sade Woven. After a devastating fire, families are facing the difficult task of rebuilding their homes and livelihoods. We want to stand alongside the community as they rebuild, which is why we’re committed to giving 5% of our profits back to the people of Sade village. It’s our way of caring for the community whose weaving traditions mean so much to us.</p>
   <div><a class="btn btn--ghost" href="#story">Read our story</a></div></div>
   <figure><img src="sade-village.jpg" width="650" height="433" loading="lazy" alt="Aerial view of the village of Sade after the fire, with burnt-out homes and villagers among the ruins"><figcaption class="note">The village of Sade after the fire.</figcaption></figure>
-</div></div><div class="fringe"></div></section>
+</div></div></section>
 </div>
 
 <div data-view="jackets" hidden><section class="wrap section">

@@ -162,4 +162,6 @@ td:not(:first-child),th:not(:first-child){text-align:right;padding-right:0;white
   .js .nav.is-open a{padding-block:.95rem;border-bottom:1px solid var(--line);font-size:.78rem}
   .js .nav.is-open a:last-child{border-bottom:0}
 }
+/* when the page ends on a green band, let the footer sit right under it */
+main:has(> .shopify-section:last-child > .band) + .shopify-section .site-footer{margin-top:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
